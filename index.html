@@ -10,7 +10,21 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="app">
+  <!-- 첫 입장 화면 (교사 / 학생 선택) -->
+  <div id="entry-screen" class="entry-screen">
+    <div class="entry-card">
+      <div class="entry-brand">
+        <span class="logo-badge entry-logo">🏫</span>
+        <h1 class="entry-title" id="entry-class-name">잼린 선생님과 함께하는 5반</h1>
+        <p class="entry-sub">입장할 유형을 선택해 주세요!</p>
+      </div>
+      <div id="entry-body">
+        <!-- JS로 교사/학생 선택 또는 학생 명단 렌더링 -->
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
     <!-- 상단 헤더 -->
     <header class="topbar">
       <div class="topbar-left">

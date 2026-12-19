@@ -41,6 +41,121 @@ h1, h2, h3, .font-display {
   font-weight: 400;
 }
 
+/* 첫 입장 화면 */
+.hidden { display: none !important; }
+
+.entry-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 20% 20%, #e0e7ff 0%, #f5f7ff 45%, #fce7f3 100%);
+}
+
+.entry-card {
+  width: 100%;
+  max-width: 780px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 3px solid var(--border);
+  border-radius: 28px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 50px rgba(45, 58, 120, 0.14);
+  text-align: center;
+}
+
+.entry-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.entry-logo {
+  width: 64px;
+  height: 64px;
+  font-size: 34px;
+  border-radius: 20px;
+}
+
+.entry-title {
+  font-size: 30px;
+  color: var(--text-main);
+}
+
+.entry-sub {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-sub);
+  font-weight: 500;
+}
+
+.entry-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.entry-role-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 20px;
+  border-radius: 22px;
+  border: 2.5px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.entry-role-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.entry-role-btn.teacher:hover {
+  border-color: var(--accent-green);
+  background: #f0fdf4;
+}
+
+.entry-role-btn.student:hover {
+  border-color: var(--primary);
+  background: var(--bg-soft);
+}
+
+.entry-role-icon {
+  font-size: 52px;
+  line-height: 1;
+}
+
+.entry-role-label {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--text-main);
+}
+
+.entry-role-desc {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.entry-student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+@media (max-width: 640px) {
+  .entry-card { padding: 26px 18px; }
+  .entry-choice-grid { grid-template-columns: 1fr; }
+}
+
 /* 상단 헤더 */
 .topbar {
   position: sticky;
@@ -514,10 +629,11 @@ tr:hover td {
 .tier-board tr:nth-child(9) { --gem:#ffab79; }
 .tier-board th, .tier-board td { padding:6px 4px; border:0; background:#ffffff0a; }
 .tier-board th {
-  width:110px; color:var(--gem); border-left:3px solid; border-radius:7px 0 0 7px;
+  width:142px; color:var(--gem); border-left:3px solid; border-radius:7px 0 0 7px;
+  white-space:nowrap; padding:6px 8px;
   background:linear-gradient(90deg,color-mix(in srgb,var(--gem) 17%,transparent),#ffffff0a);
 }
-.tier-board th span { float:left; margin:2px 4px 0 0; font-size:20px; }
+.tier-board th span { float:left; margin:2px 6px 0 0; font-size:20px; }
 .tier-board th small { display:block; color:#c0cbe4; font-weight:400; }
 .tier-board td div { display:flex; flex-wrap:wrap; gap:4px; color:#8695ba; }
 .tier-board td:last-child { width:47px; text-align:center; font-size:12px; border-radius:0 7px 7px 0; }
@@ -560,10 +676,21 @@ tr:hover td {
 .tier-map [aria-current] ~ li div { filter:grayscale(.85); }
 
 /* 파니룸 스테이지 */
-.grid-2.student-room-layout { grid-template-columns:minmax(0,2.6fr) minmax(265px,1fr); }
-.student-room-layout .card-title { flex-wrap:wrap; }
+.grid-2.student-room-layout { grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr); gap:14px; }
+.student-room-layout > .card { padding:14px 16px; }
+.student-room-layout .card-title { flex-wrap:wrap; margin-bottom:8px; font-size:16px; }
+.student-room-layout .paniroom-stage { max-width:560px; max-height:54vh; margin:0 auto; }
+.home-page-header { margin-bottom:12px; }
+.home-page-header .page-title { font-size:22px; }
+.home-page-header .page-desc { font-size:12.5px; margin-top:2px; }
+.grid-4.home-stats { gap:10px; margin-bottom:12px; }
+.home-stats .stat-card { padding:9px 12px; gap:10px; border-radius:12px; }
+.home-stats .stat-icon { width:34px; height:34px; font-size:18px; border-radius:10px; }
+.home-stats .stat-value { font-size:17px !important; line-height:1.15; }
+.home-stats .stat-label { font-size:11px; }
 @media (max-width:1050px) {
   .grid-2.student-room-layout { grid-template-columns:minmax(0,1fr); }
+  .student-room-layout .paniroom-stage { max-width:100%; max-height:none; }
 }
 .paniroom-stage {
   position:relative;
@@ -672,7 +799,7 @@ tr:hover td {
   display:flex; flex-direction:column; min-height:0; contain:size;
   container-type:inline-size; gap:12px;
 }
-.decor-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.decor-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
 .decor-tabs .tab-btn { padding:9px 4px; font-size:13px; white-space:nowrap; }
 .decor-products {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start;

@@ -199,18 +199,81 @@
     }, 3200);
   }
 
+  function renderEntryScreen(mode = 'role') {
+    const st = window.ClassStore.getState();
+    const titleEl = document.getElementById('entry-class-name');
+    if (titleEl) titleEl.textContent = st.className;
+
+    const body = document.getElementById('entry-body');
+    if (!body) return;
+
+    if (mode === 'student') {
+      body.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+          <button class="btn btn-outline btn-sm" onclick="App.showEntry('role')">← 뒤로 가기</button>
+          <strong style="color:var(--text-sub); font-size:14px;">내 이름을 눌러 입장하세요!</strong>
+          <span style="width:76px;"></span>
+        </div>
+        <div class="entry-student-grid">
+          ${st.students
+            .map((s) => {
+              const lvl = window.ClassStore.getLevelInfo(s.exp);
+              return `
+                <button type="button" class="card friend-card" style="padding:12px 8px; width:100%;"
+                        onclick="App.enterAs('student', '${s.id}')">
+                  ${window.Paniroom.renderAvatarSVG(s.avatar, 56, s.gender)}
+                  <div style="font-weight:700; margin-top:4px; font-size:13.5px;">${s.number}번 ${s.name}</div>
+                  <div style="font-size:11px; color:var(--text-sub);">Lv.${lvl.level}</div>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+    } else {
+      body.innerHTML = `
+        <div class="entry-choice-grid">
+          <button type="button" class="entry-role-btn teacher" onclick="App.enterAs('teacher')">
+            <span class="entry-role-icon">🍎</span>
+            <span class="entry-role-label">교사 입장</span>
+            <span class="entry-role-desc">과제 · 독서통장 · 상점 · 1인 1역 관리</span>
+          </button>
+          <button type="button" class="entry-role-btn student" onclick="App.showEntry('student')">
+            <span class="entry-role-icon">👧</span>
+            <span class="entry-role-label">학생 입장</span>
+            <span class="entry-role-desc">나의 파니룸 · 독서통장 · 상점 · 친구들</span>
+          </button>
+        </div>
+      `;
+    }
+  }
+
+  function showEntry(mode = 'role') {
+    document.getElementById('entry-screen').classList.remove('hidden');
+    document.getElementById('app').classList.add('hidden');
+    renderEntryScreen(mode);
+  }
+
+  function enterAs(role, studentId) {
+    document.getElementById('entry-screen').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    switchUser(role, studentId);
+  }
+
   window.App = {
     navigate,
     renderAll,
     renderMain,
     openLoginModal,
     switchUser,
+    showEntry,
+    enterAs,
     openModal,
     closeModal,
     toast
   };
 
   document.addEventListener('DOMContentLoaded', () => {
-    renderAll();
+    showEntry('role');
   });
 })();

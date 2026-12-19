@@ -21,7 +21,7 @@
     const myLogs = st.logs.filter((l) => l.studentId === stu.id).slice(0, 6);
 
     container.innerHTML = `
-      <div class="page-header">
+      <div class="page-header home-page-header">
         <div>
           <h2 class="page-title">🏠 ${stu.name}의 파니룸</h2>
           <p class="page-desc">아이템과 캐릭터를 드래그해서 내 방을 자유롭게 꾸며보세요! (가구 더블클릭: 치우기)</p>
@@ -32,7 +32,7 @@
         </div>
       </div>
 
-      <div class="grid-4" style="margin-bottom:18px;">
+      <div class="grid-4 home-stats">
         <div class="card stat-card">
           <div class="stat-icon" style="background:#eef0ff;">⭐</div>
           <div>
@@ -74,7 +74,7 @@
             </select>
           </div>
           ${window.Paniroom.renderRoomStage(stu, { editable: true, stageId: 'home-room-stage' })}
-          <div style="margin-top:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div style="margin-top:8px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
             <span style="font-size:12.5px; color:var(--text-sub);">
               받은 칭찬 스티커: ${stu.stickers.length ? stu.stickers.map((s) => `<span class="badge badge-pink">${s}</span>`).join(' ') : '아직 없어요'}
             </span>
@@ -373,12 +373,11 @@
   }
 
   // 4. 꾸미기 & 학급 상점
-  const decorCategories = { theme: '테마', avatar: '아바타', wall: '벽지', furniture: '가구', prop: '소품' };
-  const furnitureIds = new Set(['prop_bed', 'prop_desk', 'prop_bookshelf', 'prop_piano', 'prop_sofa', 'prop_table', 'prop_cabinet', 'prop_aquarium', 'prop_campfire', 'prop_espresso', 'prop_vanity', 'prop_oven']);
-  let decorCategory = 'theme';
+  const decorCategories = { avatar: '아바타', wall: '벽지·바닥', furniture: '가구', prop: '소품' };
+  const furnitureIds = new Set(['prop_bed', 'prop_desk', 'prop_bookshelf', 'prop_piano', 'prop_sofa', 'prop_table', 'prop_cabinet', 'prop_aquarium', 'prop_campfire', 'prop_espresso', 'prop_vanity', 'prop_oven', 'prop_wardrobe', 'prop_tv', 'prop_fridge', 'prop_chair_bean', 'prop_cat_tower', 'prop_shelf_wall', 'prop_easel', 'prop_arcade']);
+  let decorCategory = 'avatar';
 
   function categoryOf(item) {
-    if (item.category === 'theme') return 'theme';
     if (item.category === 'avatar') return 'avatar';
     if (item.slot === 'wall' || item.slot === 'floor') return 'wall';
     return furnitureIds.has(item.id) ? 'furniture' : 'prop';
@@ -526,7 +525,7 @@
                         </div>
                         <div class="decor-actions">
                           <button class="btn ${isEquipped ? 'btn-green' : 'btn-primary'} btn-sm" style="flex:1;" onclick="StudentViews.equipDecor('${item.id}')">
-                            ${item.category === 'theme' ? '✨ 테마 전체 적용' : item.slot === 'prop' ? '➕ 방에 놓기' : isEquipped ? '✅ 착용중' : '적용하기'}
+                            ${item.slot === 'prop' ? '➕ 방에 놓기' : isEquipped ? '✅ 착용중' : '적용하기'}
                           </button>
                         </div>
                       </div>
@@ -687,11 +686,7 @@
     const av = JSON.parse(JSON.stringify(stu.avatar));
     const rm = JSON.parse(JSON.stringify(stu.room));
 
-    if (item.category === 'theme') {
-      rm.wall = item.wall;
-      rm.floor = item.floor;
-      rm.items = JSON.parse(JSON.stringify(item.items || []));
-    } else if (item.category === 'avatar') av[item.slot] = item.id;
+    if (item.category === 'avatar') av[item.slot] = item.id;
     else if (item.slot === 'wall' || item.slot === 'floor') rm[item.slot] = item.id;
     else if (item.slot === 'prop') window.Paniroom.placeProp(rm, item.id);
 
@@ -716,12 +711,6 @@
 
     window.ClassStore.awardStudent(stu.id, -item.price, 0, `꾸미기 구매: ${item.name}`);
     stu.ownedItems.push(itemId);
-    if (item.category === 'theme') {
-      const bundleIds = [item.wall, item.floor, ...(item.items || []).map((p) => p.id)];
-      bundleIds.forEach((bid) => {
-        if (bid && !stu.ownedItems.includes(bid)) stu.ownedItems.push(bid);
-      });
-    }
     previewOverride = null;
     equipDecor(itemId, true);
     window.App.toast(`🎉 '${item.name}'을(를) 구매하고 바로 적용했어요!`);
@@ -733,11 +722,7 @@
     const item = window.Paniroom.findDecor(itemId);
     if (!item) return;
 
-    if (item.category === 'theme') {
-      stu.room.wall = item.wall;
-      stu.room.floor = item.floor;
-      stu.room.items = JSON.parse(JSON.stringify(item.items || []));
-    } else if (item.category === 'avatar') {
+    if (item.category === 'avatar') {
       stu.avatar[item.slot] = item.id;
     } else if (item.slot === 'wall' || item.slot === 'floor') {
       stu.room[item.slot] = item.id;
