@@ -672,8 +672,8 @@ tr:hover td {
   display:flex; flex-direction:column; min-height:0; contain:size;
   container-type:inline-size; gap:12px;
 }
-.decor-tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
-.decor-tabs .tab-btn { padding:9px 0; }
+.decor-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.decor-tabs .tab-btn { padding:9px 4px; font-size:13px; white-space:nowrap; }
 .decor-products {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start;
   gap:10px; overflow-y:auto; padding:0 4px 4px 0; scrollbar-width:thin;

@@ -373,11 +373,12 @@
   }
 
   // 4. 꾸미기 & 학급 상점
-  const decorCategories = { avatar: '아바타', wall: '벽지', furniture: '가구', prop: '소품' };
-  const furnitureIds = new Set(['prop_bed', 'prop_desk', 'prop_bookshelf', 'prop_piano']);
-  let decorCategory = 'avatar';
+  const decorCategories = { theme: '테마', avatar: '아바타', wall: '벽지', furniture: '가구', prop: '소품' };
+  const furnitureIds = new Set(['prop_bed', 'prop_desk', 'prop_bookshelf', 'prop_piano', 'prop_sofa', 'prop_table', 'prop_cabinet', 'prop_aquarium', 'prop_campfire', 'prop_espresso', 'prop_vanity', 'prop_oven']);
+  let decorCategory = 'theme';
 
   function categoryOf(item) {
+    if (item.category === 'theme') return 'theme';
     if (item.category === 'avatar') return 'avatar';
     if (item.slot === 'wall' || item.slot === 'floor') return 'wall';
     return furnitureIds.has(item.id) ? 'furniture' : 'prop';
@@ -463,7 +464,11 @@
                 <div class="card shop-item-card ${previewOverride?.id === item.id ? 'previewed' : ''}">
                   <div class="decor-info">
                     <div class="shop-preview-box" ${item.css ? `style="background:${item.css}"` : ''}>${item.icon}</div>
-                    <div><strong>${item.name}</strong><span class="price-tag">${item.price} P</span></div>
+                    <div>
+                      <strong>${item.name}</strong>
+                      <span class="price-tag">${item.price} P</span>
+                      ${item.desc ? `<div style="font-size:11.5px; color:var(--text-sub); margin-top:4px;">${item.desc}</div>` : ''}
+                    </div>
                   </div>
                   <div class="decor-actions">
                     <button class="btn btn-outline btn-sm" onclick="StudentViews.previewDecor('${item.id}')">미리보기</button>
@@ -506,7 +511,7 @@
                     <div style="font-weight:700; margin-top:8px;">${item.name}</div>
                   </div>
                   <button class="btn ${isEquipped ? 'btn-green' : 'btn-primary'} btn-sm" onclick="StudentViews.equipDecor('${item.id}')">
-                    ${item.slot === 'prop' ? '➕ 방에 놓기' : isEquipped ? '✅ 착용중' : '적용하기'}
+                    ${item.category === 'theme' ? '✨ 테마 전체 적용' : item.slot === 'prop' ? '➕ 방에 놓기' : isEquipped ? '✅ 착용중' : '적용하기'}
                   </button>
                 </div>
               `;
@@ -655,7 +660,11 @@
     const av = JSON.parse(JSON.stringify(stu.avatar));
     const rm = JSON.parse(JSON.stringify(stu.room));
 
-    if (item.category === 'avatar') av[item.slot] = item.id;
+    if (item.category === 'theme') {
+      rm.wall = item.wall;
+      rm.floor = item.floor;
+      rm.items = JSON.parse(JSON.stringify(item.items || []));
+    } else if (item.category === 'avatar') av[item.slot] = item.id;
     else if (item.slot === 'wall' || item.slot === 'floor') rm[item.slot] = item.id;
     else if (item.slot === 'prop') window.Paniroom.placeProp(rm, item.id);
 
@@ -680,6 +689,12 @@
 
     window.ClassStore.awardStudent(stu.id, -item.price, 0, `꾸미기 구매: ${item.name}`);
     stu.ownedItems.push(itemId);
+    if (item.category === 'theme') {
+      const bundleIds = [item.wall, item.floor, ...(item.items || []).map((p) => p.id)];
+      bundleIds.forEach((bid) => {
+        if (bid && !stu.ownedItems.includes(bid)) stu.ownedItems.push(bid);
+      });
+    }
     previewOverride = null;
     equipDecor(itemId, true);
     window.App.toast(`🎉 '${item.name}'을(를) 구매하고 바로 적용했어요!`);
@@ -691,7 +706,11 @@
     const item = window.Paniroom.findDecor(itemId);
     if (!item) return;
 
-    if (item.category === 'avatar') {
+    if (item.category === 'theme') {
+      stu.room.wall = item.wall;
+      stu.room.floor = item.floor;
+      stu.room.items = JSON.parse(JSON.stringify(item.items || []));
+    } else if (item.category === 'avatar') {
       stu.avatar[item.slot] = item.id;
     } else if (item.slot === 'wall' || item.slot === 'floor') {
       stu.room[item.slot] = item.id;

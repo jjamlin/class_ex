@@ -17,25 +17,55 @@ window.RoomArt = (() => {
       wall_pink:['#ffe4ee','#fac0d8','#c76b9b'],
       wall_mint:['#ddfff1','#a4e1cd','#40958f'],
       wall_sky:['#e3f6ff','#a6d6fa','#538ed0'],
+      wall_lavender:['#f3e8ff','#d8b4fe','#8b5cf6'],
+      wall_forest:['#dcfce7','#86efac','#16a34a'],
+      wall_cafe:['#f5e6d3','#dfc1a0','#8d5b4c'],
+      wall_ocean:['#bae6fd','#38bdf8','#0284c7'],
+      wall_bakery:['#fef9c3','#fde047','#d97706'],
       wall_night:['#565396','#2a285e','#9789de']
     })[wall] || ['#ffefcf','#f4c598','#c37856'];
     const night = wall === 'wall_night';
     const check = floor === 'floor_check', pink = floor === 'floor_carpet';
+    const grass = floor === 'floor_grass', sand = floor === 'floor_sand', marble = floor === 'floor_marble';
     const ref = key => `url(#${id}-${key})`;
     const tiles = repeat(12,j => repeat(check ? 12 : 6,i => {
       const width = check ? 1 : 2;
       const color = check ? ['#fffcff','#c5d8ee'][(i+j)%2] :
-        pink ? ['#ffcedf','#ffc1d9'][(i+j)%2] : ['#f8cf9e','#ffe1b9','#ffd9a7','#ffdfb3'][(i+3*j)%4];
+        pink ? ['#ffcedf','#ffc1d9'][(i+j)%2] :
+        grass ? ['#86efac','#6ee7b7','#a7f3d0','#4ade80'][(i+3*j)%4] :
+        sand ? ['#fde68a','#fcd34d','#fef08a','#fbbf24'][(i+3*j)%4] :
+        marble ? ['#ffffff','#f1f5f9','#f8fafc','#e2e8f0'][(i+3*j)%4] :
+        ['#f8cf9e','#ffe1b9','#ffd9a7','#ffdfb3'][(i+3*j)%4];
       return rect(i*width,j,width-.025,.97,color);
     }));
+    const wallDecor = wall === 'wall_forest'
+      ? `${repeat(5,i=>`<circle cx="${35+i*75}" cy="24" r="34" fill="#4ade8044"/>`)}${rect(0,155,360,67,'#22c55e18')}`
+      : wall === 'wall_cafe'
+      ? `${rect(0,145,360,77,'#78350f22')}${rect(110,45,140,86,'#292524',8)}${rect(116,51,128,74,'#44403c',4)}<path d="M135 76H225M135 94H205" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>`
+      : wall === 'wall_ocean'
+      ? `${repeat(8,i=>`<circle cx="${25+i*44}" cy="${35+(i*37)%130}" r="${6+i%4*3}" fill="#ffffff55"/>`)}${repeat(6,i=>`<path d="M${30+i*60} 222Q${20+i*60} 175 ${34+i*60} 140" stroke="#0d948855" stroke-width="8" stroke-linecap="round" fill="none"/>`)}`
+      : wall === 'wall_bakery'
+      ? `${repeat(9,i=>`<path d="M${i*40} 0H${i*40+40}V34Q${i*40+20} 48 ${i*40} 34Z" fill="${i%2?'#fb7185':'#fff7ed'}"/>`)}${rect(120,65,120,62,'#fffbeb',10)}<circle cx="180" cy="96" r="18" fill="#f59e0b55"/>`
+      : wall === 'wall_pink'
+      ? `${repeat(6,i=>`<path d="M${i*60} 0Q${i*60+30} 36 ${i*60+60} 0Z" fill="#f472b666"/>`)}${repeat(11,j=>repeat(14,i=>star(10+i*25+j%2*10,18+j*19,.26,'#ffffffbb')))}`
+      : repeat(11,j=>repeat(14,i=>star(10+i*25+j%2*10,18+j*19,night ? .33 : .23,'#ffffff99')));
+
+    const [rugRim, rugTop, rugCore] = grass
+      ? ['#16a34a','#4ade80',['#ecfdf5','#bbf7d0']]
+      : sand
+      ? ['#0284c7','#38bdf8',['#f0f9ff','#bae6fd']]
+      : wall === 'wall_cafe' || wall === 'wall_bakery'
+      ? ['#b45309','#f59e0b',['#fffbeb','#fde68a']]
+      : ['#de7582','#ff99a3',['#fff5db','#ffdeba']];
+
     const panel = `${rect(0,0,360,230,ref('wall'))}
       ${repeat(15,i => rect(i*24,0,11,230,'#ffffff19'))}
-      ${repeat(11,j=>repeat(14,i=>star(10+i*25+j%2*10,18+j*19,night ? .33 : .23,'#ffffff99')))}
+      ${wallDecor}
       ${rect(0,222,360,8,'#fff9f0')}
       ${rect(0,0,360,6,'#fff9f0')}${rect(0,6,360,3,trim)}`;
     return svg('0 -60 800 620',`<defs>
       ${paint(id+'-wall',[light,dark])}
-      ${paint(id+'-rug',['#fff5db','#ffdeba'])}
+      ${paint(id+'-rug',rugCore)}
       </defs>
       <path d="M40 365L400 535 760 365" stroke="#7860ad33" stroke-width="24" stroke-linejoin="round" fill="none"/>
       <path d="M40 350L400 520 760 350V368L400 538 40 368Z" fill="#b77865"/>
@@ -44,12 +74,12 @@ window.RoomArt = (() => {
       <g transform="matrix(1 .47222 0 1 400 -50)">${panel}${rect(0,0,360,230,'#54276412')}</g>
       <path d="M40 120V350 M760 120V350 M400 -50V180" stroke="#fff7e8" stroke-width="7"/>
       <g transform="matrix(30 14.16667 -30 14.16667 400 180)">
-        ${rect(0,0,12,12,check?'#fff':pink?'#ffbad2':'#dca77c')}${tiles}
+        ${rect(0,0,12,12,check?'#fff':pink?'#ffbad2':grass?'#4ade80':sand?'#fcd34d':'#dca77c')}${tiles}
         ${rect(0,0,12,.28,'#82534122')}${rect(0,0,.28,12,'#82534122')}
       </g>
       ${ellipse(400,370,174,82,'#95604f33') }
-      ${ellipse(400,365,174,82,'#de7582') }
-      ${ellipse(400,361,174,82,'#ff99a3') }
+      ${ellipse(400,365,174,82,rugRim) }
+      ${ellipse(400,361,174,82,rugTop) }
       <ellipse cx="400" cy="361" rx="162" ry="74" fill="none" stroke="#fff7e7" stroke-width="3" stroke-dasharray="7 6"/>
       ${ellipse(400,361,148,66,ref('rug'))}
       ${repeat(12,i=>star(400+126*Math.cos(i*Math.PI/6),361+52*Math.sin(i*Math.PI/6),.7,'#f5af74'))}`);
@@ -146,6 +176,61 @@ window.RoomArt = (() => {
     } else if(type==='prop_globe') {
       art=ellipse(90,124,26,7,wood)+rect(86,89,8,34,wood)+ellipse(90,78,33,33,'#48a8df')
         +'<path d="M62 70Q73 43 99 48L91 65 79 74 82 90 65 81 M100 79L117 70 119 88 93 108Z" fill="#97e59b"/>'+ellipse(78,61,9,6,'#ffffff77');
+    } else if(type==='prop_sofa') {
+      art=box(-42,-22,0,84,42,18,'#fca5a5')+box(-42,-22,18,84,12,26,'#f87171')
+        +box(-42,-10,18,12,30,16,'#f87171')+box(30,-10,18,12,30,16,'#f87171')
+        +box(-26,-8,18,24,24,6,'#fff1f2')+box(2,-8,18,24,24,6,'#fff1f2');
+    } else if(type==='prop_table') {
+      art=rect(85,84,10,36,wood)+ellipse(90,121,24,8,wood)+ellipse(90,82,42,19,'#fde68a')+ellipse(90,79,42,19,'#fffbeb');
+    } else if(type==='prop_cabinet') {
+      art=box(-40,-18,0,80,34,72,'#f5d0a9')+box(-36,16,36,72,6,30,'#bae6fd')
+        +box(-30,10,40,16,12,10,'#fda4af')+box(-6,10,40,16,12,10,'#fde047')+box(18,10,40,14,12,10,'#c084fc')
+        +box(-42,-20,72,84,38,6,'#b97259');
+    } else if(type==='prop_aquarium') {
+      art=box(-36,-18,0,72,34,26,wood)+box(-34,-16,26,68,30,44,'#38bdf8')
+        +ellipse(76,78,9,5,'#fb923c')+ellipse(106,86,8,4,'#fde047')+box(-35,-17,70,70,32,4,'#1e293b');
+    } else if(type==='prop_cake') {
+      art=ellipse(90,118,32,12,'#fff')+box(-20,-20,10,40,40,22,'#ffe4e6')+box(-20,-20,32,40,40,6,'#fff1f2')
+        +ellipse(84,82,5,6,'#ef4444')+ellipse(96,84,5,6,'#ef4444');
+    } else if(type==='prop_coffee') {
+      art=ellipse(90,118,28,10,'#fff')+rect(74,80,32,36,'#d97706',6)+rect(78,76,24,10,'#fffbeb',4)
+        +'<path d="M106 88Q118 88 118 98T106 108" stroke="#d97706" stroke-width="5" fill="none"/>';
+    } else if(type==='prop_lamp') {
+      art=ellipse(90,122,22,8,'#64748b')+rect(87,64,6,58,'#94a3b8')
+        +'<path fill="#fde047" d="M68 68L78 38H102L112 68Z"/>'+ellipse(90,68,22,6,'#fef08a');
+    } else if(type==='prop_flower') {
+      art=rect(78,92,24,30,'#fbcfe8',6)+ellipse(78,80,10,10,'#f472b6')+ellipse(102,80,10,10,'#c084fc')+ellipse(90,72,11,11,'#fbbf24');
+    } else if(type==='prop_shell') {
+      art=ellipse(90,108,34,20,'#fbcfe8')+ellipse(90,94,28,22,'#f472b6')+ellipse(90,98,9,9,'#fffbeb');
+    } else if(type==='prop_bread') {
+      art=ellipse(90,118,34,12,'#fde68a')+ellipse(90,102,28,14,'#d97706')+ellipse(76,105,12,8,'#f59e0b')+ellipse(104,105,12,8,'#f59e0b');
+    } else if(type==='prop_tree') {
+      art=box(-16,-16,0,32,32,20,'#d97706')+rect(84,68,12,48,'#92400e')
+        +ellipse(90,56,42,30,'#16a34a')+ellipse(72,46,24,20,'#22c55e')+ellipse(108,48,22,18,'#4ade80')
+        +ellipse(90,34,26,20,'#86efac')+ellipse(104,42,5,4,'#fbbf24');
+    } else if(type==='prop_campfire') {
+      art='<path fill="#fb923c" d="M40 122L90 42L140 122Z"/><path fill="#fed7aa" d="M72 122L90 76L108 122Z"/>'
+        +'<path fill="#1e293b" d="M82 122L90 92L98 122Z"/>'+star(90,36,1.1,'#fde047');
+    } else if(type==='prop_espresso') {
+      art=box(-36,-18,0,72,34,24,'#78350f')+box(-30,-14,24,60,26,46,'#cbd5e1')
+        +rect(76,66,28,16,'#334155',4)+rect(82,86,16,10,'#fff',3)+box(-26,-10,70,52,20,8,'#475569');
+    } else if(type==='prop_coral') {
+      art=ellipse(90,122,36,10,'#fcd34d')
+        +'<path d="M70 118V78M70 96L56 84M70 90L82 78" stroke="#fb7185" stroke-width="10" stroke-linecap="round" fill="none"/>'
+        +'<path d="M108 118V72M108 92L122 80" stroke="#a855f7" stroke-width="9" stroke-linecap="round" fill="none"/>'
+        +star(90,114,1.1,'#f59e0b');
+    } else if(type==='prop_treasure') {
+      art=box(-32,-20,0,64,40,34,'#92400e')+box(-34,-22,34,68,44,12,'#b45309')
+        +box(-30,-14,26,60,28,8,'#fde047')+rect(84,78,12,14,'#fbbf24',3)+star(76,72,1,'#38bdf8')+star(102,70,.9,'#f472b6');
+    } else if(type==='prop_vanity') {
+      art=box(-36,-16,0,72,32,42,'#fbcfe8')+box(-38,-18,42,76,36,6,'#f472b6')
+        +ellipse(90,46,24,28,'#f472b6')+ellipse(90,46,18,22,'#e0f2fe')+star(90,20,.9,'#fde047');
+    } else if(type==='prop_chandelier') {
+      art=ellipse(90,122,22,7,'#f472b6')+rect(87,64,6,58,'#f472b6')+ellipse(90,96,34,11,'#fff1f2')
+        +ellipse(90,70,24,8,'#fff1f2')+ellipse(76,90,6,6,'#fb7185')+ellipse(104,90,6,6,'#fde047')+ellipse(90,63,6,7,'#c084fc');
+    } else if(type==='prop_oven') {
+      art=box(-38,-20,0,76,38,68,'#dc2626')+box(-36,-18,68,72,34,8,'#991b1b')
+        +'<path fill="#1e293b" d="M68 118V82Q90 66 112 82V118Z"/><path fill="#fb923c" d="M76 116V96Q90 84 104 96V116Z"/>';
     } else if(type==='prop_trophy') {
       art=box(-14,-14,0,28,28,11,wood)+rect(85,83,10,31,'#de8d23')
         +'<path d="M62 59H50Q49 84 80 84M118 59H130Q131 84 100 84" stroke="#ffba28" stroke-width="7" fill="none"/><path d="M60 50H120Q116 97 90 97T60 50" fill="#ffd449"/>'+star(90,71,1.3,'#fff7d2');

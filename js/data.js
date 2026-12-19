@@ -64,21 +64,145 @@
     { id: 'wall_sky', category: 'room', slot: 'wall', name: '하늘구름 벽지', price: 100, icon: '☁️', css: 'linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%)' },
     { id: 'wall_pink', category: 'room', slot: 'wall', name: '딸기우유 벽지', price: 100, icon: '🍓', css: 'linear-gradient(180deg, #ffe4e6 0%, #fff1f2 100%)' },
     { id: 'wall_mint', category: 'room', slot: 'wall', name: '민트초코 벽지', price: 110, icon: '🌿', css: 'linear-gradient(180deg, #d1fae5 0%, #ecfdf5 100%)' },
+    { id: 'wall_lavender', category: 'room', slot: 'wall', name: '라벤더 보라 벽지', price: 120, icon: '💜', css: 'linear-gradient(180deg, #ede9fe 0%, #f5f3ff 100%)' },
+    { id: 'wall_forest', category: 'room', slot: 'wall', name: '초록 숲속 벽지', price: 130, icon: '🌲', css: 'linear-gradient(180deg, #bbf7d0 0%, #dcfce7 100%)' },
+    { id: 'wall_cafe', category: 'room', slot: 'wall', name: '따뜻한 카페 벽지', price: 130, icon: '☕', css: 'linear-gradient(180deg, #f5e6d3 0%, #e7ccb2 100%)' },
+    { id: 'wall_ocean', category: 'room', slot: 'wall', name: '시원한 바닷속 벽지', price: 140, icon: '🌊', css: 'linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 100%)' },
+    { id: 'wall_bakery', category: 'room', slot: 'wall', name: '달콤 빵집 벽지', price: 130, icon: '🥐', css: 'linear-gradient(180deg, #fef08a 0%, #fde68a 100%)' },
     { id: 'wall_night', category: 'room', slot: 'wall', name: '밤하늘 별빛 벽지', price: 160, icon: '🌙', css: 'radial-gradient(circle at 20% 30%, #312e81, #1e1b4b)' },
     { id: 'floor_check', category: 'room', slot: 'floor', name: '체크 타일 바닥', price: 95, icon: '🏁', css: 'repeating-conic-gradient(#f1f5f9 0% 25%, #cbd5e1 0% 50%) 50% / 36px 36px' },
     { id: 'floor_carpet', category: 'room', slot: 'floor', name: '포근 핑크 카펫', price: 120, icon: '🩷', css: 'linear-gradient(180deg, #fbcfe8 0%, #f9a8d4 100%)' },
+    { id: 'floor_grass', category: 'room', slot: 'floor', name: '초록 잔디 바닥', price: 120, icon: '🌿', css: 'linear-gradient(180deg, #a7f3d0 0%, #6ee7b7 100%)' },
+    { id: 'floor_sand', category: 'room', slot: 'floor', name: '바다 모래사장 바닥', price: 120, icon: '🏖️', css: 'linear-gradient(180deg, #fde68a 0%, #fcd34d 100%)' },
+    { id: 'floor_marble', category: 'room', slot: 'floor', name: '크림 대리석 바닥', price: 130, icon: '🤍', css: 'linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%)' },
 
     // 마이룸 - 배치 가구 & 소품
     { id: 'prop_desk', category: 'room', slot: 'prop', name: '공부 책상', price: 110, icon: '🪑' },
     { id: 'prop_bed', category: 'room', slot: 'prop', name: '포근 침대', price: 170, icon: '🛏️' },
     { id: 'prop_bookshelf', category: 'room', slot: 'prop', name: '튼튼 책장', price: 150, icon: '📚' },
+    { id: 'prop_piano', category: 'room', slot: 'prop', name: '미니 피아노', price: 250, icon: '🎹' },
+    { id: 'prop_sofa', category: 'room', slot: 'prop', name: '포근 소파', price: 180, icon: '🛋️' },
+    { id: 'prop_table', category: 'room', slot: 'prop', name: '원형 티테이블', price: 140, icon: '🪵' },
+    { id: 'prop_cabinet', category: 'room', slot: 'prop', name: '디저트 진열장', price: 210, icon: '🥐' },
+    { id: 'prop_aquarium', category: 'room', slot: 'prop', name: '반짝 어항', price: 230, icon: '🐠' },
     { id: 'prop_plant', category: 'room', slot: 'prop', name: '초록 화분', price: 80, icon: '🪴' },
     { id: 'prop_cat', category: 'room', slot: 'prop', name: '아기 고양이', price: 220, icon: '🐱' },
     { id: 'prop_puppy', category: 'room', slot: 'prop', name: '귀여운 강아지', price: 220, icon: '🐶' },
-    { id: 'prop_piano', category: 'room', slot: 'prop', name: '미니 피아노', price: 250, icon: '🎹' },
     { id: 'prop_globe', category: 'room', slot: 'prop', name: '반짝 지구본', price: 130, icon: '🌍' },
     { id: 'prop_trophy', category: 'room', slot: 'prop', name: '황금 트로피', price: 200, icon: '🏆' },
-    { id: 'prop_teddy', category: 'room', slot: 'prop', name: '곰돌이 인형', price: 130, icon: '🧸' }
+    { id: 'prop_teddy', category: 'room', slot: 'prop', name: '곰돌이 인형', price: 130, icon: '🧸' },
+    { id: 'prop_cake', category: 'room', slot: 'prop', name: '딸기 케이크', price: 110, icon: '🍰' },
+    { id: 'prop_coffee', category: 'room', slot: 'prop', name: '아이스 라떼', price: 95, icon: '☕' },
+    { id: 'prop_lamp', category: 'room', slot: 'prop', name: '무드 스탠드', price: 120, icon: '💡' },
+    { id: 'prop_flower', category: 'room', slot: 'prop', name: '꽃다발 화병', price: 100, icon: '💐' },
+    { id: 'prop_shell', category: 'room', slot: 'prop', name: '진주 조개 쿠션', price: 130, icon: '🐚' },
+    { id: 'prop_bread', category: 'room', slot: 'prop', name: '갓 구운 크루아상', price: 95, icon: '🥐' },
+    { id: 'prop_tree', category: 'room', slot: 'prop', name: '싱그러운 실내 나무', price: 190, icon: '🌳' },
+    { id: 'prop_campfire', category: 'room', slot: 'prop', name: '아늑한 미니 텐트', price: 210, icon: '⛺' },
+    { id: 'prop_espresso', category: 'room', slot: 'prop', name: '카페 에스프레소 머신', price: 220, icon: '⚙️' },
+    { id: 'prop_coral', category: 'room', slot: 'prop', name: '바다 산호초 장식', price: 150, icon: '🪸' },
+    { id: 'prop_treasure', category: 'room', slot: 'prop', name: '황금 보물상자', price: 240, icon: '💎' },
+    { id: 'prop_vanity', category: 'room', slot: 'prop', name: '공주님 하트 화장대', price: 240, icon: '🪞' },
+    { id: 'prop_chandelier', category: 'room', slot: 'prop', name: '2단 디저트 스탠드', price: 160, icon: '🧁' },
+    { id: 'prop_oven', category: 'room', slot: 'prop', name: '따끈한 벽돌 빵 오븐', price: 230, icon: '🔥' },
+
+    // 마이룸 - 원클릭 테마 패키지 (프리미엄 풀세트)
+    {
+      id: 'theme_nature',
+      category: 'theme',
+      slot: 'theme',
+      name: '자연 숲속 풀세트 테마',
+      price: 650,
+      icon: '🌿',
+      desc: '숲속 벽지 + 잔디 바닥 + 나무·텐트·화분·꽃·강아지·고양이 (6종 풀세트)',
+      wall: 'wall_forest',
+      floor: 'floor_grass',
+      items: [
+        { id: 'prop_tree', x: 24, y: 56 },
+        { id: 'prop_campfire', x: 74, y: 56 },
+        { id: 'prop_plant', x: 38, y: 46 },
+        { id: 'prop_flower', x: 62, y: 46 },
+        { id: 'prop_puppy', x: 32, y: 74 },
+        { id: 'prop_cat', x: 68, y: 76 }
+      ]
+    },
+    {
+      id: 'theme_cafe',
+      category: 'theme',
+      slot: 'theme',
+      name: '감성 카페 풀세트 테마',
+      price: 720,
+      icon: '☕',
+      desc: '카페 벽지 + 원목 마루 + 소파·에스프레소머신·테이블·라떼·케이크·스탠드 (6종 풀세트)',
+      wall: 'wall_cafe',
+      floor: 'floor_wood',
+      items: [
+        { id: 'prop_sofa', x: 24, y: 58 },
+        { id: 'prop_espresso', x: 74, y: 56 },
+        { id: 'prop_table', x: 50, y: 46 },
+        { id: 'prop_coffee', x: 34, y: 74 },
+        { id: 'prop_cake', x: 66, y: 74 },
+        { id: 'prop_lamp', x: 82, y: 64 }
+      ]
+    },
+    {
+      id: 'theme_ocean',
+      category: 'theme',
+      slot: 'theme',
+      name: '바닷속 모험 풀세트 테마',
+      price: 750,
+      icon: '🐳',
+      desc: '바닷속 벽지 + 모래 바닥 + 어항·보물상자·산호초·조개쿠션·지구본·강아지 (6종 풀세트)',
+      wall: 'wall_ocean',
+      floor: 'floor_sand',
+      items: [
+        { id: 'prop_aquarium', x: 24, y: 56 },
+        { id: 'prop_treasure', x: 74, y: 58 },
+        { id: 'prop_coral', x: 38, y: 46 },
+        { id: 'prop_shell', x: 64, y: 46 },
+        { id: 'prop_globe', x: 34, y: 76 },
+        { id: 'prop_puppy', x: 68, y: 76 }
+      ]
+    },
+    {
+      id: 'theme_princess',
+      category: 'theme',
+      slot: 'theme',
+      name: '핑크 공주 풀세트 테마',
+      price: 800,
+      icon: '👑',
+      desc: '딸기우유 벽지 + 핑크 카펫 + 침대·하트화장대·피아노·디저트스탠드·꽃·곰인형·고양이 (7종 풀세트)',
+      wall: 'wall_pink',
+      floor: 'floor_carpet',
+      items: [
+        { id: 'prop_bed', x: 24, y: 58 },
+        { id: 'prop_vanity', x: 74, y: 56 },
+        { id: 'prop_piano', x: 50, y: 44 },
+        { id: 'prop_chandelier', x: 34, y: 74 },
+        { id: 'prop_flower', x: 66, y: 74 },
+        { id: 'prop_teddy', x: 18, y: 66 },
+        { id: 'prop_cat', x: 82, y: 66 }
+      ]
+    },
+    {
+      id: 'theme_bakery',
+      category: 'theme',
+      slot: 'theme',
+      name: '달콤 빵집 풀세트 테마',
+      price: 700,
+      icon: '🥐',
+      desc: '빵집 벽지 + 체크 바닥 + 벽돌오븐·진열장·테이블·케이크·크루아상·라떼 (6종 풀세트)',
+      wall: 'wall_bakery',
+      floor: 'floor_check',
+      items: [
+        { id: 'prop_oven', x: 24, y: 56 },
+        { id: 'prop_cabinet', x: 74, y: 58 },
+        { id: 'prop_table', x: 50, y: 46 },
+        { id: 'prop_cake', x: 34, y: 74 },
+        { id: 'prop_bread', x: 66, y: 74 },
+        { id: 'prop_coffee', x: 82, y: 66 }
+      ]
+    }
   ];
 
   function getTodayISO() {
