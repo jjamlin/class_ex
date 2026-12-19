@@ -392,9 +392,10 @@
     const previewRoom = previewOverride ? previewOverride.room : stu.room;
 
     const shopping = shopSubTab === 'decor';
+    const hasRoomLayout = shopping || shopSubTab === 'closet';
     const scrollTop = container.querySelector('.decor-products')?.scrollTop || 0;
     const decorShopItems = window.ClassStore.DECOR_ITEMS.filter(i => !i.starter && categoryOf(i) === decorCategory);
-    const ownedDecorItems = window.ClassStore.DECOR_ITEMS.filter((i) => stu.ownedItems.includes(i.id));
+    const ownedDecorItems = window.ClassStore.DECOR_ITEMS.filter((i) => stu.ownedItems.includes(i.id) && categoryOf(i) === decorCategory);
 
     container.innerHTML = `
       <div class="page-header">
@@ -413,9 +414,9 @@
         <button class="tab-btn ${shopSubTab === 'bag' ? 'active' : ''}" onclick="StudentViews.setShopTab('bag')">🎒 내 가방 (${stu.bag.length})</button>
       </div>
 
-      <div class="${shopping ? 'decor-layout' : ''}">
+      <div class="${hasRoomLayout ? 'decor-layout' : ''}">
       ${
-        shopping || shopSubTab === 'closet'
+        hasRoomLayout
           ? `
         <div class="card room-preview">
           <div class="card-title">
@@ -497,28 +498,54 @@
       });
     } else if (shopSubTab === 'closet') {
       bodyEl.innerHTML = `
-        <div class="grid-4">
-          ${ownedDecorItems
-            .map((item) => {
-              let isEquipped = false;
-              if (item.category === 'avatar') isEquipped = stu.avatar[item.slot] === item.id;
-              else if (item.slot === 'wall' || item.slot === 'floor') isEquipped = stu.room[item.slot] === item.id;
+        <div class="decor-tabs" role="group" aria-label="내 보유 아이템 분류">
+          ${Object.entries(decorCategories).map(([key,label]) => `
+            <button class="tab-btn ${key === decorCategory ? 'active' : ''}" aria-pressed="${key === decorCategory}"
+              data-category="${key}">${label}</button>`).join('')}
+        </div>
+        <div class="decor-products">
+          ${
+            ownedDecorItems.length === 0
+              ? `<div class="card" style="grid-column:1 / -1; text-align:center; color:var(--text-muted); padding:28px 16px;">
+                   아직 보유한 ${decorCategories[decorCategory]} 아이템이 없어요. 꾸미기 상점에서 포인트를 모아 구매해 보세요!
+                 </div>`
+              : ownedDecorItems
+                  .map((item) => {
+                    let isEquipped = false;
+                    if (item.category === 'avatar') isEquipped = stu.avatar[item.slot] === item.id;
+                    else if (item.slot === 'wall' || item.slot === 'floor') isEquipped = stu.room[item.slot] === item.id;
 
-              return `
-                <div class="card shop-item-card">
-                  <div>
-                    <div class="shop-preview-box">${item.icon}</div>
-                    <div style="font-weight:700; margin-top:8px;">${item.name}</div>
-                  </div>
-                  <button class="btn ${isEquipped ? 'btn-green' : 'btn-primary'} btn-sm" onclick="StudentViews.equipDecor('${item.id}')">
-                    ${item.category === 'theme' ? '✨ 테마 전체 적용' : item.slot === 'prop' ? '➕ 방에 놓기' : isEquipped ? '✅ 착용중' : '적용하기'}
-                  </button>
-                </div>
-              `;
-            })
-            .join('')}
+                    return `
+                      <div class="card shop-item-card">
+                        <div class="decor-info">
+                          <div class="shop-preview-box" ${item.css ? `style="background:${item.css}"` : ''}>${item.icon}</div>
+                          <div>
+                            <strong>${item.name}</strong>
+                            ${item.desc ? `<div style="font-size:11.5px; color:var(--text-sub); margin-top:4px;">${item.desc}</div>` : ''}
+                          </div>
+                        </div>
+                        <div class="decor-actions">
+                          <button class="btn ${isEquipped ? 'btn-green' : 'btn-primary'} btn-sm" style="flex:1;" onclick="StudentViews.equipDecor('${item.id}')">
+                            ${item.category === 'theme' ? '✨ 테마 전체 적용' : item.slot === 'prop' ? '➕ 방에 놓기' : isEquipped ? '✅ 착용중' : '적용하기'}
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')
+          }
         </div>
       `;
+      bodyEl.querySelector('.decor-products').scrollTop = scrollTop;
+      bodyEl.querySelectorAll('[data-category]').forEach(button => {
+        button.onclick = () => {
+          if (decorCategory === button.dataset.category) return;
+          decorCategory = button.dataset.category;
+          bodyEl.querySelector('.decor-products').scrollTop = 0;
+          renderShop(container);
+          container.querySelector('.decor-tabs .active').focus({preventScroll:true});
+        };
+      });
     } else if (shopSubTab === 'snack' || shopSubTab === 'coupon') {
       const list = st.shopRewards.filter((r) => r.kind === shopSubTab);
       bodyEl.innerHTML = `
