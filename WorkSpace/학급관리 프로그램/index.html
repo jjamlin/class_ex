@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>잼린 선생님과 함께하는 5반</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 상단 헤더 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-logo" onclick="App.navigate('home')">
+          <span class="logo-badge">🏫</span>
+          <div>
+            <h1 class="brand-title" id="class-name-label">잼린 선생님과 함께하는 5반</h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center" id="user-status-bar">
+        <!-- JS로 동적 렌더링 (학생 레벨/포인트 또는 교사 배지) -->
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn btn-outline btn-sm" id="btn-switch-user" onclick="App.openLoginModal()">
+          🔄 사용자 전환
+        </button>
+      </div>
+    </header>
+
+    <!-- 메인 레이아웃: 사이드 네비게이션 + 콘텐츠 -->
+    <div class="main-shell">
+      <nav class="sidebar" id="sidebar-nav">
+        <!-- JS로 역할(학생/교사)에 맞춰 메뉴 렌더링 -->
+      </nav>
+
+      <main class="content-area" id="main-content">
+        <!-- JS로 현재 뷰 렌더링 -->
+      </main>
+    </div>
+  </div>
+
+  <!-- 사용자 로그인 / 전환 모달 -->
+  <div class="modal-backdrop hidden" id="login-modal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2>👋 누구로 입장할까요?</h2>
+        <button class="btn-close" onclick="App.closeModal('login-modal')">✕</button>
+      </div>
+      <div class="modal-body" id="login-modal-body">
+        <!-- JS로 교사 / 학생 목록 렌더링 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 범용 상세/편집 모달 -->
+  <div class="modal-backdrop hidden" id="common-modal">
+    <div class="modal-card modal-lg" id="common-modal-card">
+      <div class="modal-header">
+        <h2 id="common-modal-title">알림</h2>
+        <button class="btn-close" onclick="App.closeModal('common-modal')">✕</button>
+      </div>
+      <div class="modal-body" id="common-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 레벨업 / 축하 토스트 & 팝업 -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- 엑셀(.xlsx/.xls/.csv) 파싱용 SheetJS + 앱 스크립트 -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/reading-tier.js"></script>
+  <script src="js/room-art.js"></script>
+  <script src="js/paniroom.js"></script>
+  <script src="js/student-views.js"></script>
+  <script src="js/teacher-views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
